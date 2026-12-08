@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151513">
+    <meta name="description" content="Palmada Lounge kokteyl çeşidləri.">
+    <title>Kokteyllər | Palmada Lounge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Palmada Lounge ana səhifə">
+            <span class="brand-name">Palmada</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        <a class="home-link" href="menu.html"><span aria-hidden="true">←</span> Menyu</a>
+    </header>
+
+    <main class="category-page">
+        <section class="menu-intro" aria-labelledby="cocktail-title">
+            <p class="eyebrow">PALMADA SEÇİMİ</p>
+            <h1 id="cocktail-title">Kokteyllər</h1>
+            <p class="intro-copy">Axtarın və ya içki növünə görə çeşidləyin.</p>
+            <div class="intro-rule" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <section class="hookah-menu" aria-label="Kokteyl çeşidləri">
+            <p class="flavor-disclaimer service-fee-note">Hesaba 10% xidmət haqqı əlavə olunur.</p>
+            <label class="hookah-search">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <span class="visually-hidden">Kokteyllərdə axtar</span>
+                <input id="cocktailSearch" type="search" placeholder="Kokteyl axtar..." autocomplete="off">
+            </label>
+            <div class="flavor-filters" role="group" aria-label="Kokteyl növü">
+                <button class="flavor-filter is-active" type="button" data-filter="all" aria-pressed="true">Hamısı</button>
+                <button class="flavor-filter" type="button" data-filter="alkoqollu" aria-pressed="false">Alkoqollu</button>
+                <button class="flavor-filter" type="button" data-filter="alkoqolsuz" aria-pressed="false">Alkoqolsuz</button>
+            </div>
+            <div class="flavor-grid">
+                <article class="flavor-card" data-type="alkoqollu" data-search="palmada spritz sitrus prosecco">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Buzlu sitrus kokteyli" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">✦</span>
+                        <h2>Palmada spritz</h2>
+                        <p>Sitrus ətri və zərif köpüklülük.</p>
+                        <span class="flavor-tag">Alkoqollu</span>
+                        <span class="flavor-price">18 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-type="alkoqollu" data-search="gecə mojitosu mojito laym nanə mint">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cadae9c2f6c1?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Nanə və laymla hazırlanmış mojito" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">❋</span>
+                        <h2>Gecə mojitosu</h2>
+                        <p>Laym, nanə və buzla hazırlanan klassika.</p>
+                        <span class="flavor-tag">Alkoqollu</span>
+                        <span class="flavor-price">17 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-type="alkoqollu" data-search="berry sour giləmeyvə berry turşməzə">
+                    <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Giləmeyvə kokteyli" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">✦</span>
+                        <h2>Berry sour</h2>
+                        <p>Giləmeyvə notları ilə turşməzə və yumşaq dad.</p>
+                        <span class="flavor-tag">Alkoqollu</span>
+                        <span class="flavor-price">19 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-type="alkoqollu" data-search="klassik negroni acı portağal">
+                    <img src="https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Klassik tünd kokteyl" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">◈</span>
+                        <h2>Klassik Negroni</h2>
+                        <p>Sitrus qabığı ilə acı və aromatik klassika.</p>
+                        <span class="flavor-tag">Alkoqollu</span>
+                        <span class="flavor-price">20 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-type="alkoqolsuz" data-search="alkoqolsuz sunrise portağal narıncı">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Portağal rəngli alkoqolsuz içki" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">✧</span>
+                        <h2>Alkoqolsuz sunrise</h2>
+                        <p>Portağal və meyvələrin rəngarəng qarışımı.</p>
+                        <span class="flavor-tag">Alkoqolsuz</span>
+                        <span class="flavor-price">14 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-type="alkoqolsuz" data-search="ev limonadı limon nanə lemonade">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cadae9c2f6c1?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Təravətli limonad və nanə" loading="lazy">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">❋</span>
+                        <h2>Ev limonadı</h2>
+                        <p>Təzə limon, nanə və yüngül şirinlik.</p>
+                        <span class="flavor-tag">Alkoqolsuz</span>
+                        <span class="flavor-price">9 ₼</span>
+                    </div>
+                </article>
+            </div>
+            <p class="no-flavors" id="noCocktails" hidden>Axtarışınıza uyğun kokteyl tapılmadı.</p>
+            <p class="flavor-disclaimer">Kokteyllər və qiymətlər nümunədir.</p>
+        </section>
+    </main>
+
+    <footer class="menu-footer">
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-name">Palmada</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        <a class="footer-phone" href="tel:+994777181848">+994 77 718 18 48</a>
+        <p>Gecənin sakit tərəfi.</p>
+    </footer>
+    <script>
+        (function () {
+            var search = document.getElementById('cocktailSearch');
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.flavor-card'));
+            var filters = Array.prototype.slice.call(document.querySelectorAll('.flavor-filter'));
+            var emptyMessage = document.getElementById('noCocktails');
+            var activeFilter = 'all';
+
+            function normalize(value) {
+                return value.toLocaleLowerCase('az')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/ə/g, 'e')
+                    .replace(/ı/g, 'i');
+            }
+
+            function updateCocktails() {
+                var query = normalize(search.value.trim());
+                var visibleCount = 0;
+                cards.forEach(function (card) {
+                    var matchesFilter = activeFilter === 'all' || card.dataset.type === activeFilter;
+                    var matchesSearch = normalize(card.textContent + ' ' + card.dataset.search).indexOf(query) !== -1;
+                    var visible = matchesFilter && matchesSearch;
+                    card.hidden = !visible;
+                    if (visible) visibleCount++;
+                });
+                emptyMessage.hidden = visibleCount > 0;
+            }
+
+            search.addEventListener('input', updateCocktails);
+            filters.forEach(function (filter) {
+                filter.addEventListener('click', function () {
+                    activeFilter = filter.dataset.filter;
+                    filters.forEach(function (button) {
+                        var selected = button === filter;
+                        button.classList.toggle('is-active', selected);
+                        button.setAttribute('aria-pressed', String(selected));
+                    });
+                    updateCocktails();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

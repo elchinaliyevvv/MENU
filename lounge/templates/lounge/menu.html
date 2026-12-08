@@ -1,0 +1,98 @@
+{% extends 'lounge/base_menu.html' %}
+
+{% block description %}Palmada Lounge menyu kateqoriyaları.{% endblock %}
+
+{% block content %}
+        <section class="menu-intro" aria-labelledby="menu-title">
+            <p class="eyebrow">MENU LOUNGE · BAKI</p>
+            <h1 id="menu-title">Menyu</h1>
+            <p class="intro-copy">Axşamınıza uyğun kateqoriyanı seçin.</p>
+            <div class="intro-rule" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <p class="category-note service-fee-note">Hesaba 10% xidmət haqqı əlavə olunur.</p>
+        <label class="hookah-search category-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Bütün menyuda axtar</span>
+            <input id="categorySearch" type="search" placeholder="Bütün menyuda axtar..." autocomplete="off">
+        </label>
+        <section class="category-grid" aria-label="Menyu kateqoriyaları">
+            {% for category in categories %}
+            <a class="category-card" href="{{ category.get_absolute_url }}">
+                {% if category.image_url %}<img src="{{ category.image_url }}" alt="{{ category.image_alt }}" loading="lazy">{% endif %}
+                <span class="category-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                <span class="category-info">
+                    <span class="category-symbol" aria-hidden="true">{{ category.symbol }}</span>
+                    <span class="category-title">{{ category.name }}</span>
+                    <span class="category-description">{{ category.short_description }}</span>
+                </span>
+            </a>
+            {% empty %}
+            <p class="no-flavors">Menyu hələ əlavə olunmayıb.</p>
+            {% endfor %}
+        </section>
+
+        <section class="search-results" id="searchResults" aria-label="Axtarış nəticələri" hidden>
+            <div class="flavor-grid" id="searchResultsGrid"></div>
+        </section>
+        <p class="no-flavors category-search-empty" id="categorySearchEmpty" role="status" hidden>Axtarışınıza uyğun məhsul tapılmadı.</p>
+        <p class="category-note">Məhsullar və qiymətlər nümunədir.</p>
+{% endblock %}
+
+{% block scripts %}
+    {{ search_items|json_script:"search-items" }}
+    <script>
+        (function () {
+            var items = JSON.parse(document.getElementById('search-items').textContent);
+            var search = document.getElementById('categorySearch');
+            var categoryGrid = document.querySelector('.category-grid');
+            var results = document.getElementById('searchResults');
+            var resultsGrid = document.getElementById('searchResultsGrid');
+            var emptyMessage = document.getElementById('categorySearchEmpty');
+
+            function el(tag, className, text) {
+                var node = document.createElement(tag);
+                if (className) node.className = className;
+                if (text) node.textContent = text;
+                return node;
+            }
+
+            function renderCard(item) {
+                var card = el('a', 'flavor-card search-result-card');
+                card.href = item.url;
+                if (item.img) {
+                    var img = el('img');
+                    img.src = item.img;
+                    img.alt = item.name;
+                    img.loading = 'lazy';
+                    card.appendChild(img);
+                }
+                var body = el('div', 'flavor-card-body');
+                body.appendChild(el('h2', '', item.name));
+                body.appendChild(el('span', 'flavor-tag', item.category));
+                body.appendChild(el('span', 'flavor-price', item.price));
+                card.appendChild(body);
+                return card;
+            }
+
+            search.addEventListener('input', function () {
+                var query = palmadaNormalize(search.value.trim());
+                resultsGrid.innerHTML = '';
+                if (!query) {
+                    results.hidden = true;
+                    emptyMessage.hidden = true;
+                    categoryGrid.hidden = false;
+                    return;
+                }
+                var matches = items.filter(function (item) {
+                    var text = [item.name, item.keys, item.category, item.categoryKeys].join(' ');
+                    return palmadaNormalize(text).indexOf(query) !== -1;
+                });
+                matches.forEach(function (item) { resultsGrid.appendChild(renderCard(item)); });
+                categoryGrid.hidden = true;
+                results.hidden = matches.length === 0;
+                emptyMessage.hidden = matches.length > 0;
+            });
+        })();
+    </script>
+{% endblock %}

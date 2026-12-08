@@ -1,0 +1,32 @@
+databases:
+  - name: palmada-db
+    plan: free
+    databaseName: palmada
+    user: palmada
+
+services:
+  - type: web
+    name: palmada-lounge
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn palmada_site.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: palmada-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: localhost
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false

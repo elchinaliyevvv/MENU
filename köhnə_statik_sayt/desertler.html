@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151513">
+    <meta name="description" content="Palmada Lounge desert çeşidləri.">
+    <title>Desertlər | Palmada Lounge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Palmada Lounge ana səhifə">
+            <span class="brand-name">Palmada</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        <a class="home-link" href="menu.html"><span aria-hidden="true">←</span> Menyu</a>
+    </header>
+
+    <main class="category-page">
+        <section class="menu-intro" aria-labelledby="page-title">
+            <p class="eyebrow">PALMADA SEÇİMİ</p>
+            <h1 id="page-title">Desertlər</h1>
+            <p class="intro-copy">Şirin seçimlər.</p>
+            <div class="intro-rule" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <section class="hookah-menu" aria-label="Desertlər">
+            <p class="flavor-disclaimer service-fee-note">Hesaba 10% xidmət haqqı əlavə olunur.</p>
+            <label class="hookah-search">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <span class="visually-hidden">Desertlərdə axtar</span>
+                <input id="itemSearch" type="search" placeholder="Desert axtar..." autocomplete="off">
+            </label>
+            <div class="flavor-grid">
+                <article class="flavor-card" data-search="san sebastian cheesecake tort dessert">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">✧</span>
+                        <h2>San Sebastian</h2>
+                        <p>Yanıq üzlü kremli cheesecake.</p>
+                        <span class="flavor-price">14 ₼</span>
+                    </div>
+                </article>
+                <article class="flavor-card" data-search="meyvə boşqabı fruit">
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">✦</span>
+                        <h2>Meyvə boşqabı</h2>
+                        <p>Mövsümi təzə meyvələr.</p>
+                        <span class="flavor-price">22 ₼</span>
+                    </div>
+                </article>
+            </div>
+            <p class="no-flavors" id="noItems" role="status" hidden>Axtarışınıza uyğun məhsul tapılmadı.</p>
+            <p class="flavor-disclaimer">Məhsullar və qiymətlər nümunədir.</p>
+        </section>
+    </main>
+
+    <footer class="menu-footer">
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-name">Palmada</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        <a class="footer-phone" href="tel:+994777181848">+994 77 718 18 48</a>
+        <p>Gecənin sakit tərəfi.</p>
+    </footer>
+    <script>
+        (function () {
+            var search = document.getElementById('itemSearch');
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.flavor-card'));
+            var emptyMessage = document.getElementById('noItems');
+
+            function normalize(value) {
+                return value.toLocaleLowerCase('az')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/ə/g, 'e')
+                    .replace(/ı/g, 'i');
+            }
+
+            search.addEventListener('input', function () {
+                var query = normalize(search.value.trim());
+                var visibleCount = 0;
+                cards.forEach(function (card) {
+                    var visible = normalize(card.textContent + ' ' + card.dataset.search).indexOf(query) !== -1;
+                    card.hidden = !visible;
+                    if (visible) visibleCount++;
+                });
+                emptyMessage.hidden = visibleCount > 0;
+            });
+        })();
+    </script>
+</body>
+</html>

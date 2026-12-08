@@ -1,0 +1,89 @@
+{% extends 'lounge/base_menu.html' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+{% block description %}Palmada Lounge — {{ category.name }}.{% endblock %}
+
+{% block back_link %}
+        <a class="home-link" href="{% url 'lounge:menu' %}"><span aria-hidden="true">←</span> Menyu</a>
+{% endblock %}
+
+{% block content %}
+        <section class="menu-intro" aria-labelledby="page-title">
+            <p class="eyebrow">PALMADA SEÇİMİ</p>
+            <h1 id="page-title">{{ category.name }}</h1>
+            {% if category.intro %}<p class="intro-copy">{{ category.intro }}</p>{% endif %}
+            <div class="intro-rule" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <section class="hookah-menu" aria-label="{{ category.name }}">
+            <p class="flavor-disclaimer service-fee-note">Hesaba 10% xidmət haqqı əlavə olunur.</p>
+            <label class="hookah-search">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <span class="visually-hidden">{{ category.name }} içində axtar</span>
+                <input id="itemSearch" type="search" placeholder="Axtar..." autocomplete="off">
+            </label>
+            {% if filters %}
+            <div class="flavor-filters" role="group" aria-label="Filtrlər">
+                <button class="flavor-filter is-active" type="button" data-filter="" aria-pressed="true">Hamısı</button>
+                {% for tag in filters %}
+                <button class="flavor-filter" type="button" data-filter="{{ tag }}" aria-pressed="false">{{ tag }}</button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="flavor-grid">
+                {% for item in items %}
+                <article class="flavor-card" data-tags="{{ item.tag_list|join:'|' }}" data-search="{{ item.search_keywords }}">
+                    {% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.image_alt|default:item.name }}" loading="lazy">{% endif %}
+                    <div class="flavor-card-body">
+                        <span class="flavor-icon" aria-hidden="true">{{ item.icon }}</span>
+                        <h2>{{ item.name }}</h2>
+                        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+                        {% if item.tags %}<span class="flavor-tag">{{ item.tag_list|join:' · ' }}</span>{% endif %}
+                        <span class="flavor-price">{{ item.price_display }}</span>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <p class="no-flavors" id="noItems" role="status" {% if items %}hidden{% endif %}>Uyğun məhsul tapılmadı.</p>
+            <p class="flavor-disclaimer">Məhsullar və qiymətlər nümunədir.</p>
+        </section>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        (function () {
+            var search = document.getElementById('itemSearch');
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.flavor-card'));
+            var filters = Array.prototype.slice.call(document.querySelectorAll('.flavor-filter'));
+            var emptyMessage = document.getElementById('noItems');
+            var activeFilter = '';
+
+            function update() {
+                var query = palmadaNormalize(search.value.trim());
+                var visibleCount = 0;
+                cards.forEach(function (card) {
+                    var tags = card.dataset.tags ? card.dataset.tags.split('|') : [];
+                    var matchesFilter = !activeFilter || tags.indexOf(activeFilter) !== -1;
+                    var matchesSearch = palmadaNormalize(card.textContent + ' ' + card.dataset.search).indexOf(query) !== -1;
+                    var visible = matchesFilter && matchesSearch;
+                    card.hidden = !visible;
+                    if (visible) visibleCount++;
+                });
+                emptyMessage.hidden = visibleCount > 0;
+            }
+
+            search.addEventListener('input', update);
+            filters.forEach(function (filter) {
+                filter.addEventListener('click', function () {
+                    activeFilter = filter.dataset.filter;
+                    filters.forEach(function (button) {
+                        var selected = button === filter;
+                        button.classList.toggle('is-active', selected);
+                        button.setAttribute('aria-pressed', String(selected));
+                    });
+                    update();
+                });
+            });
+        })();
+    </script>
+{% endblock %}

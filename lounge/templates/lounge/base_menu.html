@@ -1,0 +1,48 @@
+{% load static %}<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151513">
+    <meta name="description" content="{% block description %}Palmada Lounge menyusu.{% endblock %}">
+    <title>{% block title %}Menyu{% endblock %} | Palmada Lounge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'lounge/menu.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'lounge:home' %}" aria-label="Palmada Lounge ana səhifə">
+            <span class="brand-name">MENU</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        {% block back_link %}
+        <a class="home-link" href="{% url 'lounge:home' %}"><span aria-hidden="true">←</span> Ana səhifə</a>
+        {% endblock %}
+    </header>
+
+    <main class="category-page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="menu-footer">
+        <a class="brand footer-brand" href="{% url 'lounge:home' %}">
+            <span class="brand-name">MENU</span>
+            <span class="brand-subtitle">Lounge</span>
+        </a>
+        <a class="footer-phone" href="tel:+994777181848">+994 77 718 18 48</a>
+        <p>Gecənin sakit tərəfi.</p>
+    </footer>
+    <script>
+        function palmadaNormalize(value) {
+            return String(value || '').toLocaleLowerCase('az')
+                .normalize('NFD')
+                .replace(/[̀-ͯ]/g, '')
+                .replace(/ə/g, 'e')
+                .replace(/ı/g, 'i');
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
